@@ -1,3 +1,5 @@
+import { setServers } from 'node:dns';
+
 import mongoose from 'mongoose';
 
 interface MongooseCache {
@@ -35,6 +37,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   if (!cache.promise) {
+    setServers(['8.8.8.8', '8.8.4.4']);
     const uri = getMongoUri();
     cache.promise = mongoose
       .connect(uri, {
